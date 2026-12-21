@@ -1,0 +1,91 @@
+# Expense Tracker API
+
+A RESTful API for managing personal expenses.
+
+Built using Python and FastAPI.
+
+## Features
+
+- Create expenses
+- Retrieve expenses
+- Update expenses
+- Delete expenses
+- Automatic expense ID generation
+- Input validation
+- Error handling
+- Automated API testing
+
+## Technologies
+
+- Python
+- FastAPI
+- Pydantic
+- Pytest
+- HTTPX
+
+## Project Structure
+
+- app/main.py: Application entry point
+- app/routers/: API endpoints
+- app/schemas/: Data validation
+- app/services/: Business logic
+- tests/: Automated tests
+
+## Installation
+
+Clone the repository:
+
+git clone https://github.com/Dappyjr/expense-tracker-api.git
+
+Navigate to the project:
+
+cd expense-tracker-api
+
+Create a virtual environment:
+
+python -m venv venv
+
+Activate it on Windows using Git Bash:
+
+source venv/Scripts/activate
+
+Install dependencies:
+
+python -m pip install -r requirements.txt
+
+## Running the Application
+
+python -m uvicorn app.main:app --reload
+
+API documentation:
+
+http://127.0.0.1:8000/docs
+
+## Running Tests
+
+python -m pytest -v
+
+## API Endpoints
+
+GET /expenses
+
+POST /expenses
+
+PUT /expenses/{expense_id}
+
+DELETE /expenses/{expense_id}
+
+## Current Limitations
+
+- Expenses are stored in memory.
+- Data is lost when the application restarts.
+- Authentication is not yet implemented.
+
+## Upcoming Features
+
+- MySQL integration
+- SQLAlchemy ORM
+- Database migrations
+- User authentication
+- Expense categories
+- Monthly expense reports
