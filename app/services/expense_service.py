@@ -1,5 +1,9 @@
+from sqlalchemy.exc import SQLAlchemyError
+from decimal import Decimal
+
 from sqlalchemy import select
 from sqlalchemy.orm import Session
+from decimal import Decimal
 
 from app.models.expense import Expense
 from app.schemas.expense import ExpenseCreate
@@ -23,7 +27,7 @@ def create_expense(
 
         db.refresh(new_expense)
 
-    except Exception:
+    except SQLAlchemyError:
         db.rollback()
         raise
 
@@ -31,13 +35,61 @@ def create_expense(
 
 
 '''READ - Retrieve all expenses'''
-def get_all_expenses(db: Session):
 
-    statement = select(Expense).order_by(Expense.id)
 
-    result = db.scalars(statement)
+def get_all_expenses(
+    db: Session,
+    title: str | None = None,
+    min_amount: Decimal | None = None,
+    max_amount: Decimal | None = None,
+    limit: int = 10,
+    offset: int = 0,
+    sort_by: str = "id",
+    sort_order: str = "asc"
+):
 
-    return result.all()
+    statement = select(Expense)
+
+    '''Filter by title'''
+    if title:
+        statement = statement.where(
+            Expense.title.ilike(f"%{title}%")
+        )
+
+    '''Filter by minimum amount'''
+    if min_amount is not None:
+        statement = statement.where(
+            Expense.amount >= min_amount
+        )
+
+    '''Filter by maximum amount'''
+    if max_amount is not None:
+        statement = statement.where(
+            Expense.amount <= max_amount
+        )
+
+    '''Define allowed sorting columns'''
+    sorting_columns = {
+        "id": Expense.id,
+        "amount": Expense.amount,
+        "created_at": Expense.created_at
+    }
+
+    column = sorting_columns[sort_by]
+
+    '''Apply sorting'''
+    if sort_order == "desc":
+        statement = statement.order_by(
+            column.desc(),
+            Expense.id.desc()
+        )
+    else:
+        statement = statement.order_by(
+            column.asc(),
+            Expense.id.asc()
+        )
+    statement = statement.offset(offset).limit(limit)
+    return db.scalars(statement).all()        
 
 
 '''READ - Retrieve one expense'''
@@ -68,7 +120,7 @@ def update_expense(
         db.commit()
         db.refresh(expense)
 
-    except Exception:
+    except SQLAlchemyError:
         db.rollback()
         raise
 
@@ -96,7 +148,7 @@ def delete_expense(
         db.delete(expense)
         db.commit()
 
-    except Exception:
+    except SQLAlchemyError:
         db.rollback()
         raise
 

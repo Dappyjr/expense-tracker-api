@@ -15,6 +15,20 @@ Built using Python and FastAPI.
 - Error handling
 - Automated API testing
 
+## Advanced Features
+
+- MySQL database persistence
+- SQLAlchemy ORM integration
+- Automatic expense ID generation
+- Expense filtering by title
+- Expense filtering by amount
+- Pagination
+- Sorting
+- Database transaction management
+- Database error handling
+
+
+
 ## Technologies
 
 - Python

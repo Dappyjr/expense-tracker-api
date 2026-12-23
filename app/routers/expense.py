@@ -1,4 +1,6 @@
-from fastapi import APIRouter, Depends, HTTPException
+from decimal import Decimal
+
+from fastapi import APIRouter, Depends, HTTPException, Query
 
 from sqlalchemy.orm import Session
 
@@ -41,10 +43,62 @@ def add_expense(
     response_model=list[ExpenseResponse]
 )
 def get_expenses(
+    title: str | None = None,
+
+    min_amount: Decimal | None = Query(
+        default=None,
+        ge=0
+    ),
+
+    max_amount: Decimal | None = Query(
+        default=None,
+        ge=0
+    ),
+
+    limit: int = Query(
+        default=10,
+        ge=1,
+        le=100
+    ),
+
+    offset: int = Query(
+        default=0,
+        ge=0
+    ),
+
+    sort_by: str = Query(
+        default="id",
+        pattern="^(id|amount|created_at)$"
+    ),
+
+    sort_order: str = Query(
+        default="asc",
+        pattern="^(asc|desc)$"
+    ),
+
     db: Session = Depends(get_db)
 ):
 
-    return expense_service.get_all_expenses(db)
+    if (
+        min_amount is not None
+        and max_amount is not None
+        and min_amount > max_amount
+    ):
+        raise HTTPException(
+            status_code=422,
+            detail="min_amount cannot exceed max_amount"
+        )
+
+    return expense_service.get_all_expenses(
+        db=db,
+        title=title,
+        min_amount=min_amount,
+        max_amount=max_amount,
+        limit=limit,
+        offset=offset,
+        sort_by=sort_by,
+        sort_order=sort_order
+    )        
 
 
 '''READ ONE'''
