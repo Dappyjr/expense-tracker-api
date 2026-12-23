@@ -1,7 +1,10 @@
+from datetime import datetime
+from decimal import Decimal
+
 from pydantic import BaseModel, Field, ConfigDict
 
 
-'''Schema for creating expenses'''
+'''Schema for creating an expense'''
 class ExpenseCreate(BaseModel):
 
     title: str = Field(
@@ -9,12 +12,20 @@ class ExpenseCreate(BaseModel):
         max_length=100
     )
 
-    amount: float = Field(gt=0)
+    amount: Decimal = Field(
+        gt=0,
+        max_digits=12,
+        decimal_places=2
+    )
 
 
-'''Schema for returning expenses'''
+'''Schema for returning an expense'''
 class ExpenseResponse(ExpenseCreate):
 
     id: int
 
-    model_config = ConfigDict(from_attributes=True)
+    created_at: datetime
+
+    model_config = ConfigDict(
+        from_attributes=True
+    )

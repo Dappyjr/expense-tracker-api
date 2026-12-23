@@ -3,7 +3,7 @@ from fastapi import FastAPI
 from app.routers import expense
 
 
-# Initialize application
+'''Initialize application'''
 app = FastAPI(
     title="Expense Tracker API",
     description="A RESTful API for managing personal expenses",
@@ -11,11 +11,11 @@ app = FastAPI(
 )
 
 
-# Register expense routes
+'''Register expense routes'''
 app.include_router(expense.router)
 
 
-# Home endpoint
+'''Home endpoint'''
 @app.get("/")
 def home():
 
