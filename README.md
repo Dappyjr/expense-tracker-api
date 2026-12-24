@@ -26,8 +26,39 @@ Built using Python and FastAPI.
 - Sorting
 - Database transaction management
 - Database error handling
+- Database Migrations
 
+## Database Migrations
 
+This project uses Alembic to manage database schema changes.
+
+### Check the current migration
+
+```bash
+python -m alembic current
+```
+
+### Apply pending migrations
+
+```bash
+python -m alembic upgrade head
+```
+
+### View migration history
+
+```bash
+python -m alembic history
+```
+
+### Generate a new migration
+
+```bash
+python -m alembic revision --autogenerate -m "migration description"
+```
+
+Review generated migration scripts before applying them.
+
+The database credentials are loaded from the local `.env` file.
 
 ## Technologies
 
@@ -97,9 +128,6 @@ DELETE /expenses/{expense_id}
 
 ## Upcoming Features
 
-- MySQL integration
-- SQLAlchemy ORM
-- Database migrations
 - User authentication
 - Expense categories
 - Monthly expense reports

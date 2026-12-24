@@ -29,6 +29,7 @@ class Expense(Base):
         Numeric(12, 2),
         nullable=False
     )
+    category: Mapped[str | None] = mapped_column(String(50), nullable=True)
 
     # Creation timestamp
     created_at: Mapped[datetime] = mapped_column(
