@@ -3,7 +3,7 @@ import logging
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from sqlalchemy.exc import SQLAlchemyError
-from app.routers import expense
+from app.routers import expense, user
 
 
 '''Initialize application'''
@@ -13,10 +13,11 @@ app = FastAPI(
     version="1.0.0"
 )
 
-
+'''Configure logger'''
 logger = logging.getLogger(__name__)
 
 
+'''Handle database errors'''
 @app.exception_handler(SQLAlchemyError)
 async def database_exception_handler(
     request: Request,
@@ -38,6 +39,7 @@ async def database_exception_handler(
 
 '''Register expense routes'''
 app.include_router(expense.router)
+app.include_router(user.router)
 
 
 '''Home endpoint'''

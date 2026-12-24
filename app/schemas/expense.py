@@ -17,6 +17,12 @@ class ExpenseCreate(BaseModel):
         max_digits=12,
         decimal_places=2
     )
+    
+    category: str | None = Field(
+        default=None,
+        min_length=3,
+        max_length=50
+    )
 
 
 '''Schema for returning an expense'''

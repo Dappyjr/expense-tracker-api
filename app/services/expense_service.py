@@ -17,7 +17,8 @@ def create_expense(
 
     new_expense = Expense(
         title=expense.title,
-        amount=expense.amount
+        amount=expense.amount,
+        category=expense.category
     )
 
     try:
@@ -40,6 +41,7 @@ def create_expense(
 def get_all_expenses(
     db: Session,
     title: str | None = None,
+    category: str | None = None,
     min_amount: Decimal | None = None,
     max_amount: Decimal | None = None,
     limit: int = 10,
@@ -55,6 +57,13 @@ def get_all_expenses(
         statement = statement.where(
             Expense.title.ilike(f"%{title}%")
         )
+    
+    '''Filter by category'''
+    if category:
+        statement = statement.where(
+        Expense.category == category
+    )    
+
 
     '''Filter by minimum amount'''
     if min_amount is not None:
@@ -115,6 +124,7 @@ def update_expense(
 
     expense.title = updated_expense.title
     expense.amount = updated_expense.amount
+    expense.category = updated_expense.category
 
     try:
         db.commit()

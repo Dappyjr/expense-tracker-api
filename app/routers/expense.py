@@ -44,6 +44,7 @@ def add_expense(
 )
 def get_expenses(
     title: str | None = None,
+    category: str | None = None,
 
     min_amount: Decimal | None = Query(
         default=None,
@@ -92,6 +93,7 @@ def get_expenses(
     return expense_service.get_all_expenses(
         db=db,
         title=title,
+        category=category,
         min_amount=min_amount,
         max_amount=max_amount,
         limit=limit,
