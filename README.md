@@ -28,6 +28,30 @@ Built using Python and FastAPI.
 - Database error handling
 - Database Migrations
 
+## User Management
+
+The Expense Tracker API supports:
+
+- User registration
+- Email validation
+- Password hashing with Argon2
+- Duplicate email prevention
+- MySQL-backed user accounts
+
+### Registration Endpoint
+
+POST /users/register
+
+Example request:
+
+{
+    "email": "user@example.com",
+    "password": "ExamplePassword123!"
+}
+
+Authentication and user-specific expense access
+will be implemented in the next development stage.
+
 ## Database Migrations
 
 This project uses Alembic to manage database schema changes.
