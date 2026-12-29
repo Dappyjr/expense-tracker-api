@@ -1,10 +1,10 @@
 from decimal import Decimal
 
 from fastapi import APIRouter, Depends, HTTPException, Query
-
 from sqlalchemy.orm import Session
 
 from app.database.connection import get_db
+from app.routers.auth import oauth2_scheme  # <--- ADD THIS IMPORT
 
 from app.schemas.expense import (
     ExpenseCreate,
@@ -110,9 +110,9 @@ def get_expenses(
 )
 def get_expense(
     expense_id: int,
-    db: Session = Depends(get_db)
+    db: Session = Depends(get_db),
+    token: str = Depends(oauth2_scheme)  # <--- ADDS Authorize button in Swagger
 ):
-
     expense = expense_service.get_expense_by_id(
         db,
         expense_id

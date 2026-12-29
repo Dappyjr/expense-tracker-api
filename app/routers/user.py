@@ -4,6 +4,7 @@ from fastapi import (
     HTTPException
 )
 
+from app.routers.auth import oauth2_scheme
 from sqlalchemy.orm import Session
 
 from app.database.connection import get_db
@@ -20,6 +21,11 @@ router = APIRouter(
     prefix="/users",
     tags=["Users"]
 )
+
+@router.get("/me", dependencies=[Depends(oauth2_scheme)])
+def get_current_user(token: str = Depends(oauth2_scheme)):
+    '''Validate token'''
+    pass
 
 
 @router.post(

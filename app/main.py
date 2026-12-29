@@ -3,7 +3,7 @@ import logging
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from sqlalchemy.exc import SQLAlchemyError
-from app.routers import expense, user
+from app.routers import expense, user, auth  # <--- auth is included here
 
 
 '''Initialize application'''
@@ -40,6 +40,7 @@ async def database_exception_handler(
 '''Register expense routes'''
 app.include_router(expense.router)
 app.include_router(user.router)
+app.include_router(auth.router)  # <--- Makes /auth/login available
 
 
 '''Home endpoint'''
